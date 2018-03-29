@@ -1,5 +1,8 @@
-### Resolving Conflicts
-###### 0. General Rule To Avoid Conflicts:
+# GIT Tips
+
+## A. Resolving Conflicts
+
+### 0. General Rule To Avoid Conflicts:
 
 Before making any changes locally get the updates from upstream (the trunk at the github). Use following command to do so:
 
@@ -7,7 +10,7 @@ Before making any changes locally get the updates from upstream (the trunk at th
     $ git pull
 ***
 
-###### 1. Non Conflicting Changes At Upstream
+### 1. Non Conflicting Changes At Upstream
 
 It is possible that you are in the middle of something, and you learn that there are upstream changes that are possibly relevant to what you are doing. So when your local changes ***do not conflict*** with the changes in the upstream, the 'git pull' will let you get the changes and you can move forward:
 
@@ -19,7 +22,7 @@ It is possible that you are in the middle of something, and you learn that there
 
 Note that if you have made changes to more than one file, repeat the 'commit-push' steps for each file.
  
-###### 2. Non-overlapping Changes At the Upstream
+### 2. Non-overlapping Changes At the Upstream
 
 It is possible that you are in the middle of something, and you learn that there are upstream changes that are possibly relevant to what you are doing. So when your local changes and the changes in the upstream are in the same file, then the 'git pull' will give following warning:
 
@@ -49,11 +52,11 @@ If you have a conflict, that is if the changes you have made and the change is d
 
 ***
     $ git stash pop 
-    Auto-merging ConsGoods/Firm_Producer_Functions.c
-    CONFLICT (content): Merge conflict in ConsGoods/Firm_Producer_Functions.c
+    Auto-merging scraper.py
+    CONFLICT (content): Scraping/scraper.py
 ***
 
-This means that the GIT merged the conflicting parts in the file "ConsGoods/Firm_Producer_Functions.c". However, good news is that it marks it properly so you can inspect it and correct it. The conflicting parts are automatically annotated as follows:
+This means that the GIT merged the conflicting parts in the file "Scraping/scraper.py". However, the good news is that it marks it properly so you can inspect it and correct it. The conflicting parts are automatically annotated as follows:
 
 ****
     <<<<<<< Updated upstream
@@ -70,8 +73,8 @@ Then it is your responsibility to decide what to keep and communicate it with yo
  
 Note that there may be more than such files or parts in the same file.
 
-###### 4. Too Many Conflicts to To Deal One By One
-If there are too many conflicts and you don't want to inspect each one of them. And you are sure what you have changed. So you want to overwrite what you have, then use this with your own risk:
+### 4. Too Many Conflicts to To Deal One By One
+If there are too many conflicts and you don't want to inspect each one of them. And you are sure what you have changed. So you want to overwrite what you have, then use this at your own risk:
 
     Make a copy of your local changes. You will loose them with the following solution.
 
@@ -81,4 +84,10 @@ If there are too many conflicts and you don't want to inspect each one of them. 
     git clean -df
 ***
 
+## B. Password Updates
+
+When password is updated use the following commans to be prompted for the new password
+```
+$git config --global credential.helper osxkeychain
+``` 
 Bulent Ozel
