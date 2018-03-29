@@ -4,7 +4,7 @@
 
 ### 0. General Rule To Avoid Conflicts:
 
-Before making any changes locally get the updates from upstream (the trunk at the github). Use following command to do so:
+Before making any changes locally get the updates from upstream (the trunk at the github). Use the following command to do so:
 
 ***
     $ git pull
@@ -31,7 +31,7 @@ It is possible that you are in the middle of something, and you learn that there
     error: Your local changes to the following files would be over ConsGoods/Firm_Producer_Functions.c
     Please, commit your changes or stash them before you can merge
 ***
-This means that (1) You have made changes but you haven't pushed, (2) Some of the changes you have made are in the same file as someone's else recent change (3) You don't have conflict with that change at the upstream. Conflict here means that your changes and changes that are at the upstream are on different parts of the file, in other words, they don't have any overlapping lines. Here is the solution:
+This means that (1) You have made changes but you haven't pushed, (2) Some of the changes you have made are in the same file as someone's else recent change (3) You don't have a conflict with that change at the upstream. A conflict here means that your changes and changes that are at the upstream are in different parts of the file, in other words, they don't have any overlapping lines. Here is the solution:
 
 ***
     $ git stash  
