@@ -84,6 +84,14 @@ If there are too many conflicts and you don't want to inspect each one of them. 
     git clean -df
 ***
 
+### 5. Reverting modifications before a pull request. 
+If all the modifications that are done locally are ignorable and you want to update your local version and you don't want to deal with the conflict management. 
+
+***
+    git reset --hard
+***
+
+
 ## B. Password Updates
 
 When password is updated use the following commans to be prompted for the new password
