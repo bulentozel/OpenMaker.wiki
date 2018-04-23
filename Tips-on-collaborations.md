@@ -74,14 +74,22 @@ Then it is your responsibility to decide what to keep and communicate it with yo
 Note that there may be more than such files or parts in the same file.
 
 ### 4. Too Many Conflicts to To Deal One By One
-If there are too many conflicts and you don't want to inspect each one of them. And you are sure what you have changed. So you want to overwrite what you have, then use this at your own risk:
+If there are too many conflicts and you don't want to inspect each one of them. And if you are sure whatever you have changed including new files and folders that are not tracked by Git are discardable. So you want to overwrite whatever you have, then use this at your own risk:
 
-    Make a copy of your local changes. You will loose them with the following solution.
+Just in case, I suggest you make a copy of your local changes some other locations other than the current folder. *You will lose all the changes including untracked files with the following solution*.
 
 ***
     git fetch origin master
     git reset --hard FETCH_HEAD
     git clean -df
+***
+
+If instead, you want to decide which one of the untracked files you want to keep, in an interactive manner, instead of *f* use *i* option at the cleanup stage. This will let you decide what you want to keep.
+
+***
+    git fetch origin master
+    git reset --hard FETCH_HEAD
+    git clean -di
 ***
 
 ### 5. Reverting modifications before a pull request. 
